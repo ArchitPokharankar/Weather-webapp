@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="app">
+
+    <div class="weather-bg"></div>
+
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Search city..." />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <p id="errorMsg" class="error"></p>
+
+    <div class="weather-header">
+      <h1 id="city">—</h1>
+      <h2 id="temperature">—</h2>
+      <p id="condition">—</p>
+      <p id="range">—</p>
+    </div>
+
+    <div class="panel">
+
+      <div class="tabs">
+        <button class="tab active" id="hourTab">Hourly Forecast</button>
+        <button class="tab" id="weekTab">Weekly Forecast</button>
+      </div>
+
+      <!-- Hourly Forecast -->
+      <div class="forecast-scroll" id="hourlyContainer"></div>
+
+      <!-- Weekly Forecast -->
+      <div class="weekly" id="weeklyContainer"></div>
+
+      <!-- Details -->
+      <div class="details">
+
+        <div class="card">
+          <p>Air Quality</p>
+          <h3 id="aqiValue">—</h3>
+        </div>
+
+        <div class="card">
+          <p>UV Index</p>
+          <h3 id="uvValue">—</h3>
+        </div>
+
+        <div class="card">
+          <p>Sunrise</p>
+          <h3 id="sunriseValue">—</h3>
+        </div>
+
+        <div class="card">
+          <p>Wind</p>
+          <h3 id="windValue">—</h3>
+        </div>
+
+        <div class="card">
+          <p>Humidity</p>
+          <h3 id="humidityValue">—</h3>
+        </div>
+
+        <div class="card">
+          <p>Rainfall</p>
+          <h3 id="rainValue">—</h3>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
