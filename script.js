@@ -20,6 +20,9 @@ const sunriseValue = document.getElementById("sunriseValue");
 const windValue = document.getElementById("windValue");
 const humidityValue = document.getElementById("humidityValue");
 const rainValue = document.getElementById("rainValue");
+const animationLayer = document.querySelector(".weather-animation");
+const timeNow = document.getElementById("timeNow");
+
 
 /* NEW extra fields */
 let feelsLikeCard;
@@ -69,6 +72,7 @@ async function getWeather(city){
       `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`
     );
     const forecast = await forecastRes.json();
+    
 
     populateHourly(forecast.list);
     populateWeekly(forecast.list);
@@ -106,13 +110,19 @@ function populateCurrent(data){
   conditionElement.textContent=condition;
   rangeElement.textContent=`H:${max}° L:${min}°`;
 
+  const now = new Date();
+  timeNow.textContent = now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+
+
   changeBackground(condition,icon);
 }
 
 /* ------- ANIMATED BACKGROUNDS ------- */
-function changeBackground(condition,icon){
+function changeBackground(condition, icon){
 
   const night = icon.includes("n");
+
+  animationLayer.innerHTML = "";
 
   const themes = {
     clearDay: "linear-gradient(180deg,#4fb3ff,#0072ff)",
@@ -127,9 +137,52 @@ function changeBackground(condition,icon){
   else if(condition==="Clear" && night) bg.style.background = themes.clearNight;
   else if(condition==="Clouds") bg.style.background = themes.clouds;
   else if(condition==="Rain"||condition==="Drizzle") bg.style.background = themes.rain;
-  else if(condition==="Haze"||condition==="Mist"||condition==="Fog") bg.style.background = themes.haze;
+  else if(condition==="Haze"||condition==="Mist"||condition==="Fog"||condition==="Smoke") bg.style.background = themes.haze;
   else bg.style.background = themes.default;
+
+  // SUN
+  if(condition==="Clear" && !night){
+    const sun=document.createElement("div");
+    sun.className="sun";
+    animationLayer.appendChild(sun);
+  }
+
+  // MOON
+  if(night){
+    const moon=document.createElement("div");
+    moon.className="moon";
+    animationLayer.appendChild(moon);
+  }
+
+  // CLOUD
+  if(condition==="Clouds"){
+    const cloud=document.createElement("div");
+    cloud.className="cloud";
+    animationLayer.appendChild(cloud);
+  }
+
+  // RAIN
+  if(condition==="Rain"||condition==="Drizzle"){
+    for(let i=0;i<40;i++){
+      const drop=document.createElement("div");
+      drop.className="rain-drop";
+      drop.style.left=Math.random()*100+"%";
+      drop.style.animationDuration=(0.5+Math.random())+"s";
+      animationLayer.appendChild(drop);
+    }
+  }
+
+  // FOG / MIST
+  if(condition==="Mist"||condition==="Fog"||condition==="Haze"||condition==="Smoke"){
+    for(let i=0;i<3;i++){
+      const fog=document.createElement("div");
+      fog.className="fog";
+      fog.style.animationDelay=i*5+"s";
+      animationLayer.appendChild(fog);
+    }
+  }
 }
+
 
 /* ------- HOURLY ------- */
 function populateHourly(list){

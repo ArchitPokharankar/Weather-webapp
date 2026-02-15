@@ -12,6 +12,7 @@
   <div class="app">
 
     <div class="weather-bg"></div>
+    <div class="weather-animation"></div>
 
     <div class="search-box">
       <input type="text" id="cityInput" placeholder="Search city..." />
@@ -25,6 +26,7 @@
       <h2 id="temperature">—</h2>
       <p id="condition">—</p>
       <p id="range">—</p>
+      <p id="timeNow">—</p>
     </div>
 
     <div class="panel">
@@ -34,13 +36,9 @@
         <button class="tab" id="weekTab">Weekly Forecast</button>
       </div>
 
-      <!-- Hourly Forecast -->
       <div class="forecast-scroll" id="hourlyContainer"></div>
-
-      <!-- Weekly Forecast -->
       <div class="weekly" id="weeklyContainer"></div>
 
-      <!-- Details -->
       <div class="details">
 
         <div class="card">

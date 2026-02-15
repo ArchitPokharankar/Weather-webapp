@@ -199,3 +199,109 @@ body {
   transform: translateY(-2px);
   background: rgba(0,0,0,.45);
 }
+
+/* ============================= */
+/* WEATHER ANIMATION LAYER */
+/* ============================= */
+
+.weather-animation {
+  position: absolute;
+  top: 80px;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.weather-header {
+  position: relative;
+  z-index: 2;
+}
+
+/* SUN */
+.sun {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, #ffd93b, #ff9900);
+  border-radius: 50%;
+  top: 40px;
+  left: -100px;
+  box-shadow: 0 0 60px #ffcc33;
+  animation: moveSun 25s linear infinite;
+}
+
+@keyframes moveSun {
+  0% { left: -100px; }
+  100% { left: 450px; }
+}
+
+/* MOON */
+.moon {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, #fff, #ddd);
+  border-radius: 50%;
+  top: 60px;
+  right: -100px;
+  animation: moveMoon 30s linear infinite;
+}
+
+@keyframes moveMoon {
+  0% { right: -100px; }
+  100% { right: 450px; }
+}
+
+/* CLOUD */
+.cloud {
+  position: absolute;
+  width: 120px;
+  height: 60px;
+  background: #ffffffcc;
+  border-radius: 50px;
+  top: 80px;
+  left: -150px;
+  animation: moveCloud 30s linear infinite;
+}
+
+@keyframes moveCloud {
+  0% { left: -150px; }
+  100% { left: 450px; }
+}
+
+/* RAIN */
+.rain-drop {
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background: #ffffffaa;
+  animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+  from { transform: translateY(-100px); }
+  to { transform: translateY(300px); }
+}
+
+/* FOG */
+.fog {
+  position: absolute;
+  width: 200%;
+  height: 80px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255,255,255,0.2),
+    transparent
+  );
+  top: 120px;
+  left: -100%;
+  animation: moveFog 20s linear infinite;
+}
+
+@keyframes moveFog {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
